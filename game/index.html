@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tinkerfall — Physics Sandbox</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">⬢</span>
+      <div>
+        <h1>TINKERFALL</h1>
+        <p class="tagline">a physics sandbox · build it, break it, rebuild it</p>
+      </div>
+    </div>
+    <div class="challenge" id="challengeBox">
+      <span class="challenge-label" id="challengeLabel">FREE PLAY</span>
+      <span class="challenge-goal" id="challengeGoal">Build anything. Break everything.</span>
+      <span class="score" id="scoreBox">SCORE <b id="scoreVal">0</b> <span id="starsVal" class="stars"></span></span>
+    </div>
+    <div class="env">
+      <label>Gravity <input id="gravitySlider" type="range" min="0" max="200" value="100"><span id="gravityVal">1.0×</span></label>
+      <label>Wind <input id="windSlider" type="range" min="-100" max="100" value="0"><span id="windVal">0</span></label>
+      <button id="soundBtn" class="mini" title="Toggle sound">🔊 Sound</button>
+      <button id="pauseBtn" class="mini" title="Pause / resume (Space)">⏸ Pause</button>
+    </div>
+  </header>
+
+  <div id="stage">
+    <aside id="toolbar">
+      <div class="tool-group">
+        <span class="group-title">BUILD</span>
+        <button class="tool selected" data-tool="ball" title="Bouncy ball (B)">🔴 Ball</button>
+        <button class="tool" data-tool="crate" title="Wooden crate (C)">🟫 Crate</button>
+        <button class="tool" data-tool="plank" title="Wooden plank (P)">🪵 Plank</button>
+        <button class="tool" data-tool="wheel" title="Wheel — rolls! (W)">🛞 Wheel</button>
+        <button class="tool" data-tool="spring" title="Spring — click two bodies to link (S)">〰️ Spring</button>
+        <button class="tool" data-tool="wrecker" title="Wrecking ball on a chain (K)">⛓️ Wrecker</button>
+        <button class="tool" data-tool="bomb" title="Bomb — explodes! (X)">💣 Bomb</button>
+      </div>
+      <div class="tool-group">
+        <span class="group-title">EDIT</span>
+        <button class="tool" data-tool="grab" title="Grab and drag bodies (G)">✋ Grab</button>
+        <button class="tool" data-tool="erase" title="Delete a body (E)">🧹 Erase</button>
+      </div>
+      <div class="tool-group">
+        <span class="group-title">SCENES</span>
+        <button class="scene" data-scene="tower">🏰 Tower Topple</button>
+        <button class="scene" data-scene="basket">🧺 Basket Blitz</button>
+        <button class="scene" data-scene="bridge">🌉 Bridge Test</button>
+        <button class="scene" data-scene="domino">🎲 Domino Run</button>
+      </div>
+      <div class="tool-group">
+        <span class="group-title">WORLD</span>
+        <button id="resetBtn" class="action">↺ Reset scene</button>
+        <button id="clearBtn" class="action">🗑 Clear all</button>
+      </div>
+      <div class="hint">
+        <p><b>Click</b> empty space to spawn · <b>drag</b> a body to throw it · <b>right-click</b> a body to delete it</p>
+        <p>Keys: <b>B</b> ball · <b>C</b> crate · <b>P</b> plank · <b>W</b> wheel · <b>S</b> spring · <b>K</b> wrecker · <b>X</b> bomb · <b>G</b> grab · <b>E</b> erase · <b>Space</b> pause</p>
+      </div>
+    </aside>
+    <main id="canvasWrap">
+      <canvas id="game" width="1280" height="800"></canvas>
+      <div id="toast" class="hidden"></div>
+      <div id="banner" class="hidden"></div>
+    </main>
+  </div>
+
+  <footer id="statusbar">
+    <span id="statusLeft">Ready — pick a tool and click the yard.</span>
+    <span id="statusRight">bodies: <b id="bodyCount">0</b> · fps: <b id="fpsVal">60</b></span>
+  </footer>
+</div>
+<script type="module" src="src/game.js"></script>
+</body>
+</html>
